@@ -1,0 +1,272 @@
+/* BroadcasterPanel.module.css */
+
+.broadcasterContainer {
+  max-width: 1400px;
+  margin: 80px auto 40px; /* offset for sticky navbar */
+  padding: 0 20px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 20px;
+}
+
+.titleArea h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 5px;
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.titleArea p {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin: 0;
+}
+
+.controlsArea {
+  display: flex;
+  gap: 12px;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.startBtn {
+  background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+  color: #fff;
+}
+
+.startBtn:hover {
+  transform: translateY(-2px);
+}
+
+.endBtn {
+  background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+  color: #fff;
+}
+
+.endBtn:hover {
+  transform: translateY(-2px);
+}
+
+.exitBtn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.exitBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Grid Layout for dashboard widgets */
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left panel: Stream preview & Analytics */
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.widgetCard {
+  background: rgba(10, 15, 30, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+}
+
+.widgetCard h3 {
+  margin: 0 0 15px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 8px;
+  color: #ffd700;
+}
+
+/* Preview video player */
+.previewVideoWrapper {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.previewVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.previewBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 8, 68, 0.85);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* Analytics list style */
+.analyticsList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.analyticItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px 15px;
+  border-radius: 8px;
+  border-left: 3px solid #ff8c00;
+}
+
+.analyticLabel {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.analyticValue {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Right panel: Pinned & Catalog control list */
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.productsControlGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.productRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px 18px;
+  border-radius: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.productRowActive {
+  border-color: gold;
+  background: rgba(255, 215, 0, 0.05);
+}
+
+.productInfoArea {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.productInfoArea img {
+  width: 50px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.productText h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.productText p {
+  font-size: 0.8rem;
+  color: #ffd700;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pinBtn {
+  background: #ff8c00;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pinBtn:hover {
+  background: #ff6a00;
+}
+
+.unpinBtn {
+  background: #444;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.unpinBtn:hover {
+  background: #555;
+}
+
+.pinnedLabel {
+  background: gold;
+  color: #000;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}

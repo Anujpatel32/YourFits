@@ -1,0 +1,339 @@
+.ordersPage {
+  padding-top: 60px;
+  min-height: 80vh;
+}
+
+.ordersPage h1 {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 48px;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.orderCard {
+  transition: all var(--transition-normal);
+  padding: 24px 28px;
+}
+
+.orderCard:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.orderId {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.metaRow {
+  display: flex;
+  gap: 24px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+.metaRow span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metaRow svg {
+  color: var(--accent);
+}
+
+.statusBadge {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+}
+
+.statusPaid { background-color: var(--success-light); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
+.statusShipped { background-color: rgba(59, 130, 246, 0.08); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+.statusDelivered { background-color: var(--accent-light); color: var(--accent); border: 1px solid rgba(212, 175, 55, 0.2); }
+.statusCancelled { background-color: var(--error-light); color: var(--error); border: 1px solid rgba(239, 68, 68, 0.2); }
+.statusPending { background-color: rgba(245, 158, 11, 0.08); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+
+.cardActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.cardActions p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardActions p strong {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.noOrders {
+  text-align: center;
+  padding: 100px 40px;
+  color: var(--text-secondary);
+}
+
+.noIcon {
+  font-size: 72px;
+  color: var(--accent);
+  opacity: 0.8;
+  margin-bottom: 28px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.noOrders h2 {
+  font-size: 32px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+}
+
+.noOrders p {
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* Modal Details Receipt */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(6, 14, 26, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px;
+  animation: scaleIn 0.35s var(--ease-out-expo);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeBtn:hover {
+  color: var(--error);
+}
+
+.modalCard h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  padding-right: 30px;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.modalMeta {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.modalMeta strong {
+  color: var(--text-primary);
+}
+
+.addressSection {
+  margin-bottom: 28px;
+}
+
+.addressSection h3, .itemsSection h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.addressSection h3 svg, .itemsSection h3 svg {
+  color: var(--accent);
+}
+
+.addressSection p {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.itemsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  margin-bottom: 28px;
+}
+
+.itemLine {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.itemLine img {
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.itemMetaRow {
+  flex-grow: 1;
+}
+
+.itemMetaRow h4 {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.itemMetaRow p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.itemCost {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modalTotal {
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.modalTotal span:last-child {
+  color: var(--accent);
+}
+
+.loader {
+  text-align: center;
+  padding: 120px 40px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cancelBtn {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--error);
+}
+
+.cancelBtn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: var(--error);
+  color: #ff5f5f;
+}
+
+.modalCancelBtn {
+  width: 100%;
+  margin-top: 24px;
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--error);
+  display: flex;
+  justify-content: center;
+}
+
+.modalCancelBtn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: var(--error);
+  color: #ff5f5f;
+}
+
+@media (max-width: 576px) {
+  .cardActions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .actionButtons {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .actionButtons button {
+    width: 100%;
+  }
+}
